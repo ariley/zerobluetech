@@ -9,22 +9,16 @@ const focusAreas = [
 		kicker: 'Slow file',
 		title: 'The file is slow and no one knows why',
 		body: 'I look at the schema, scripts, layouts, server, and workflow together so we can stop treating symptoms and find the real bottleneck.',
-		accent: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-200',
-		lines: ['w-11/12', 'w-8/12', 'w-10/12'],
 	},
 	{
 		kicker: 'Daily friction',
 		title: 'The system works, but everyone works around it',
 		body: 'We clean up the parts that make daily work harder than it needs to be: brittle scripts, confusing layouts, manual handoffs, and risky habits.',
-		accent: 'bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-200',
-		lines: ['w-8/12', 'w-11/12', 'w-7/12'],
 	},
 	{
 		kicker: 'AI readiness',
 		title: 'You want AI, but the data has to be ready first',
 		body: 'I help decide where AI can be useful, where it needs guardrails, and where the underlying FileMaker structure should be fixed first.',
-		accent: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-200',
-		lines: ['w-9/12', 'w-6/12', 'w-10/12'],
 	},
 ];
 
@@ -74,7 +68,8 @@ const workingStyles = [
 <PageLayout
 	title={SITE_TITLE}
 	description={SITE_DESCRIPTION}
-	heroTitle="FileMaker help from someone who has lived with messy systems."
+	heroTitle="Fix and modernize the FileMaker system you rely on."
+	heroAction={{ label: "Talk to Agnes", href: consultationUrl }}
 	heroSubtitle="I help small teams understand, repair, and improve the FileMaker systems they already depend on."
 	heroEyebrow="ZeroBlue Technology Solutions"
 >
@@ -82,14 +77,14 @@ const workingStyles = [
 		<div class="surface-card overflow-hidden">
 			<div class="relative">
 				<img
-					src="/images/site/filemaker-consulting-workspace.webp"
-					alt="Warm workspace with database diagrams and FileMaker consulting notes"
-					width="1680"
-					height="951"
-					class="aspect-[16/11] w-full object-cover"
+					src="/images/site/consulting-workbench.webp"
+					alt=""
+					width="1440"
+					height="960"
+					class="aspect-[16/9] w-full object-cover"
 					loading="eager"
 				/>
-				<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/70 to-transparent p-5">
+				<div class="zb-caption p-5">
 					<div class="flex items-end gap-4">
 						<img
 							src="/images/2026/05/agnes-riley-headshot-300x300.jpg"
@@ -98,7 +93,7 @@ const workingStyles = [
 							alt="Agnes Riley"
 							width="300"
 							height="300"
-							class="h-20 w-20 rounded-xl object-cover shadow-lg shadow-slate-950/40 ring-2 ring-white/70"
+							class="h-20 w-20 rounded-xl object-cover ring-1 ring-white/40"
 						/>
 						<div>
 							<p class="text-sm font-semibold uppercase tracking-wider text-sky-100">Hi, I am Agnes.</p>
@@ -114,9 +109,9 @@ const workingStyles = [
 					<span class="font-semibold text-sky-800 dark:text-sky-100">Meet ZeroBlue</span>
 					<span class="font-semibold text-sky-700 transition group-hover:translate-x-1 dark:text-sky-200">→</span>
 				</a>
-				<a href="/portfolio/" class="group flex items-center justify-between rounded-xl bg-teal-100 p-4 transition hover:-translate-y-0.5 hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 dark:bg-teal-500/15 dark:hover:bg-teal-500/25">
-					<span class="font-semibold text-teal-800 dark:text-teal-100">Client stories</span>
-					<span class="font-semibold text-teal-700 transition group-hover:translate-x-1 dark:text-teal-200">→</span>
+				<a href="/portfolio/" class="group flex items-center justify-between rounded-xl bg-sky-100 p-4 transition hover:-translate-y-0.5 hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-sky-500/15 dark:hover:bg-sky-500/25">
+					<span class="font-semibold text-sky-800 dark:text-sky-100">Client stories</span>
+					<span class="font-semibold text-sky-700 transition group-hover:translate-x-1 dark:text-sky-200">→</span>
 				</a>
 			</div>
 			<div class="border-t border-slate-200 bg-white px-5 py-4 dark:border-slate-700">
@@ -133,7 +128,7 @@ const workingStyles = [
 	</Fragment>
 
 	<section class="pt-8 lg:hidden">
-		<div class="surface-card px-5 py-4">
+		<div class="mx-auto max-w-sm rounded-full bg-white px-6 py-5">
 			<img
 				src="/images/site/claris-partner-logo.jpg"
 				alt="Claris Partner"
@@ -147,22 +142,15 @@ const workingStyles = [
 
 	<section class="py-12 lg:py-16">
 		<div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-			<div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900">
-				<img
-					src="/images/site/filemaker-consulting-workspace.webp"
-					alt="Database planning workspace with notes and workflow diagrams"
-					width="1680"
-					height="951"
-					class="aspect-[4/3] w-full object-cover"
-					loading="lazy"
-				/>
-				<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 to-transparent p-6">
-					<p class="max-w-md text-lg font-semibold leading-7 text-white">
-						FileMaker consulting is often part technical review, part detective work, and part business process cleanup.
-					</p>
+			<aside class="home-result surface-card overflow-hidden" aria-label="FileMaker performance example">
+				<div class="p-8 lg:p-10">
+					<p class="accent-link text-sm font-semibold">FileMaker performance</p>
+					<p class="theme-title mt-3 text-4xl font-bold tracking-tight">30 minutes</p>
+					<p class="theme-copy mt-3 max-w-sm leading-7">Reduced an overnight process handling more than 70,000 parent records to about half an hour.</p>
+					<a href="#client-stories" class="accent-link mt-5 inline-block font-semibold">See the client stories</a>
 				</div>
-			</div>
-			<div class="surface-card p-8 lg:p-10">
+			</aside>
+			<div class="home-intro-copy surface-card p-8 lg:p-10">
 				<p class="text-sm font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Start with what is really happening</p>
 				<h2 class="mt-4 text-3xl font-bold text-slate-800 dark:text-white md:text-4xl">
 					Bring the system history, the weird symptoms, and the things your team is tired of working around.
@@ -180,12 +168,12 @@ const workingStyles = [
 				</div>
 			</div>
 
-			<div class="surface-card overflow-hidden">
+			<div class="home-credentials surface-card overflow-hidden lg:col-span-2">
 				<div class="color-strip"></div>
 				<div class="p-8 lg:p-10">
 					<p class="text-sm font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Why the context helps</p>
 					<h2 class="mt-3 text-2xl font-bold text-slate-800 dark:text-white">I have seen FileMaker from the user, developer, server, and platform sides.</h2>
-					<div class="mt-6 grid gap-3">
+					<div class="mt-6 grid gap-3 sm:grid-cols-2">
 						{proofPoints.map((point) => (
 							<div class="rounded-xl border border-slate-200 bg-slate-50 p-4 font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200">
 								{point.href ? (
@@ -212,21 +200,9 @@ const workingStyles = [
 		</div>
 
 		<div class="mt-10 grid gap-6 lg:grid-cols-3">
-			{focusAreas.map((area, index) => (
+			{focusAreas.map((area) => (
 				<article class="surface-card surface-card-hover p-7">
-					<div class:list={['mb-6 rounded-xl p-4', area.accent]}>
-						<div class="mb-4 flex items-center justify-between">
-							<span class="text-xs font-bold uppercase tracking-wider">{area.kicker}</span>
-							<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/70 text-sm font-bold shadow-sm shadow-slate-900/5 dark:bg-slate-950/40">
-								{index + 1}
-							</span>
-						</div>
-						<div class="space-y-2">
-							{area.lines.map((line) => (
-								<div class:list={['h-2 rounded-full bg-current opacity-35', line]}></div>
-							))}
-						</div>
-					</div>
+					<p class="accent-link mb-3 text-sm font-semibold">{area.kicker}</p>
 					<h3 class="text-2xl font-bold text-slate-800 dark:text-white">{area.title}</h3>
 					<p class="mt-4 leading-7 text-slate-700 dark:text-slate-300">{area.body}</p>
 				</article>
@@ -242,7 +218,7 @@ const workingStyles = [
 					<p class="text-sm font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">How we can work together</p>
 					<h2 class="mt-3 text-3xl font-bold text-slate-800 dark:text-white">Sometimes you need a plan. Sometimes you need another brain in the room.</h2>
 				</div>
-				<ol class="relative grid gap-4 before:absolute before:left-5 before:top-6 before:hidden before:h-[calc(100%-3rem)] before:w-0.5 before:bg-gradient-to-b before:from-sky-300 before:via-teal-300 before:to-amber-300 sm:before:block">
+				<ol class="relative grid gap-4 before:absolute before:left-5 before:top-6 before:hidden before:h-[calc(100%-3rem)] before:w-0.5 before:bg-sky-200 sm:before:block">
 					{workingStyles.map((style, index) => (
 						<li class="relative grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5 pl-16 text-slate-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300">
 							<span class="absolute left-3 top-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-sky-700 shadow-md shadow-slate-900/10 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-sky-200 dark:ring-slate-700">
@@ -269,7 +245,7 @@ const workingStyles = [
 		</div>
 	</section>
 
-	<section class="py-12 lg:py-16">
+	<section id="client-stories" class="scroll-mt-24 py-12 lg:py-16">
 		<div class="surface-card overflow-hidden">
 			<div class="color-strip"></div>
 			<div class="grid gap-8 p-8 lg:grid-cols-[0.8fr_1.2fr] lg:p-10">
@@ -325,7 +301,7 @@ const workingStyles = [
 					Bring the symptoms, goals, or system history. I can help decide whether the next useful step is an audit, a working session, a server review, or a targeted fix.
 				</p>
 			</div>
-			<a href={consultationUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-sky-600 px-6 py-3 font-semibold text-white shadow-lg shadow-sky-900/15 transition hover:-translate-y-0.5 hover:bg-sky-700 dark:bg-sky-500 dark:text-white dark:hover:bg-sky-600">
+			<a href={consultationUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
 				Tell me what is going on
 			</a>
 		</div>

@@ -121,7 +121,7 @@ const buyHoursIsExternal = buyHoursUrl.startsWith('http');
 							<button
 								type="submit"
 								id="submit-btn"
-								class="w-full rounded-lg bg-sky-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-sky-700"
+								class="btn-primary w-full"
 							>
 								Send Message
 							</button>
@@ -133,16 +133,16 @@ const buyHoursIsExternal = buyHoursUrl.startsWith('http');
 			</div>
 
 			<!-- Quick Links -->
-			<section class="bg-gradient-to-r from-sky-400 via-blue-400 to-sky-400 dark:from-sky-500 dark:via-blue-500 dark:to-sky-500 rounded-lg shadow-xl p-12 text-center text-white">
+			<section class="theme-accent-panel p-12 text-center text-white">
 				<h2 class="text-3xl font-bold mb-6">Quick Links</h2>
 				<div class="flex flex-wrap justify-center gap-4">
-					<a href="https://calendly.com/agnesriley" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-sky-800">
+					<a href="https://calendly.com/agnesriley" target="_blank" rel="noopener noreferrer" class="btn-primary">
 						Book A Meeting
 					</a>
-					<a href={buyHoursUrl} target={buyHoursIsExternal ? '_blank' : undefined} rel={buyHoursIsExternal ? 'noopener noreferrer' : undefined} class="rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-sky-800">
+					<a href={buyHoursUrl} target={buyHoursIsExternal ? '_blank' : undefined} rel={buyHoursIsExternal ? 'noopener noreferrer' : undefined} class="btn-primary">
 						Buy Hours
 					</a>
-					<a href="/filemaker-licenses" class="rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-sky-800">
+					<a href="/filemaker-licenses" class="btn-primary">
 						Request FileMaker License Quote
 					</a>
 				</div>

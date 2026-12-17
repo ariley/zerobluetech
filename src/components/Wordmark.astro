@@ -1,0 +1,30 @@
+---
+interface Props { inverse?: boolean }
+const { inverse = false } = Astro.props;
+---
+<a href="/" aria-label="ZeroBlue home" class:list={['zb-wordmark', { 'zb-wordmark-inverse': inverse }]}>
+  <span aria-hidden="true"><span class="zb-wordmark-zero">Zero</span><span class="zb-wordmark-blue">Blue</span></span>
+</a>
+<style>
+  .zb-wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex-shrink: 0;
+    color: var(--zb-brand-color);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -.025em;
+    text-decoration: none;
+    border-radius: 3px;
+  }
+  .zb-wordmark-zero { font-weight: 700; }
+  .zb-wordmark-blue { font-weight: 400; }
+  .zb-wordmark-inverse { color: #fff; }
+  .zb-wordmark-inverse .zb-wordmark-blue { color: #b7d3e6; }
+  :global(html.dark) .zb-wordmark { color: #fff; }
+  :global(html.dark) .zb-wordmark-blue { color: #b7d3e6; }
+  .zb-wordmark:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  @media (max-width: 767px) { .zb-wordmark { font-size: 30px; letter-spacing: -.025em; } }
+</style>

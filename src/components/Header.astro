@@ -1,17 +1,16 @@
 ---
+import Wordmark from "./Wordmark.astro";
 import HeaderLink from './HeaderLink.astro';
 import { BUY_HOURS_URL } from '../config';
 
 const buyHoursIsExternal = BUY_HOURS_URL.startsWith('http');
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 shadow-sm shadow-slate-900/5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/85">
+<header class="zb-site-header sticky top-0 z-50 border-b border-white/15">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex justify-between items-center py-4">
-			<a href="/" class="group inline-flex items-center rounded-xl bg-white/95 px-2 py-1 shadow-sm shadow-slate-900/10 ring-1 ring-slate-200/70 transition hover:shadow-md dark:bg-white dark:ring-slate-700">
-				<img src="/images/2022/08/zb-logo-1.png" alt="ZeroBlue" class="h-9 w-auto" />
-			</a>
-			<button id="mobile-menu-toggle" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-sky-300 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 md:hidden" aria-label="Toggle navigation" aria-expanded="false">
+			<Wordmark />
+			<button id="mobile-menu-toggle" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-sky-300 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 md:hidden" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">
 				<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path>
 				</svg>
@@ -21,7 +20,7 @@ const buyHoursIsExternal = BUY_HOURS_URL.startsWith('http');
 
 				<!-- Services Dropdown -->
 				<div class="relative group py-2 md:py-0">
-					<a id="services-menu-trigger" href="/services" class="flex items-center justify-between gap-1 rounded-lg py-2 text-slate-700 transition-colors hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-300 md:justify-start md:py-0" aria-expanded="false">
+					<a id="services-menu-trigger" href="/services" class="flex items-center justify-between gap-1 rounded-lg py-2 text-slate-700 transition-colors hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-300 md:justify-start md:py-0" aria-expanded="false" aria-controls="services-submenu">
 						Services
 						<svg id="services-menu-icon" class="w-4 h-4 transition-transform md:group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -29,6 +28,7 @@ const buyHoursIsExternal = BUY_HOURS_URL.startsWith('http');
 					</a>
 					<div id="services-submenu" class="mt-3 hidden w-full rounded-xl border border-slate-200 bg-slate-50 shadow-lg shadow-slate-900/5 transition-all duration-200 dark:border-slate-700 dark:bg-slate-900 md:absolute md:left-0 md:mt-2 md:block md:w-64 md:opacity-0 md:invisible md:group-hover:opacity-100 md:group-hover:visible md:z-50">
 						<div class="py-2">
+							<a href="/services" class="block px-4 py-2 font-semibold accent-link">All services →</a>
 							<!-- FileMaker Submenu -->
 							<div class="px-4 py-2">
 								<div class="font-semibold text-slate-900 dark:text-slate-100 mb-2">FileMaker</div>
@@ -107,6 +107,17 @@ const buyHoursIsExternal = BUY_HOURS_URL.startsWith('http');
 		mobileMenuToggle?.setAttribute('aria-expanded', 'false');
 		servicesMenuTrigger?.setAttribute('aria-expanded', 'false');
 	};
+
+	servicesMenuTrigger?.parentElement?.addEventListener('focusin', () => {
+		if (isDesktopNav()) servicesMenuTrigger.setAttribute('aria-expanded', 'true');
+	});
+	servicesMenuTrigger?.parentElement?.addEventListener('focusout', (event) => {
+		if (!(event.relatedTarget instanceof Node) || !servicesMenuTrigger.parentElement?.contains(event.relatedTarget)) servicesMenuTrigger.setAttribute('aria-expanded', 'false');
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		if (!isDesktopNav() && mobileMenuToggle?.getAttribute('aria-expanded') === 'true') { closeMobileNav(); mobileMenuToggle.focus(); }
+	});
 
 	// Check current state (already set by BaseHead script)
 	if (document.documentElement.classList.contains('dark')) {
