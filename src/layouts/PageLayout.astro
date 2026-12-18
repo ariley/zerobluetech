@@ -7,6 +7,7 @@ interface Props {
   title: string;
   description: string;
   heroTitle: string;
+  heroTitleLead?: string;
   heroSubtitle?: string;
   heroEyebrow?: string;
   heroAction?: { label: string; href: string };
@@ -17,6 +18,7 @@ const {
   title,
   description,
   heroTitle,
+  heroTitleLead,
   heroSubtitle,
   heroEyebrow = "ZeroBlue Technology Solutions",
   heroAction,
@@ -38,7 +40,7 @@ const {
           <div class="eyebrow">
             {heroEyebrow}
           </div>
-          <h1 class="hero-title">{heroTitle}</h1>
+          <h1 class="hero-title">{heroTitleLead && heroTitle.startsWith(heroTitleLead) ? <>{heroTitleLead}{" "}<span class="hero-title-secondary">{heroTitle.slice(heroTitleLead.length).trim()}</span></> : heroTitle}</h1>
           {heroSubtitle && <p class="hero-subtitle">{heroSubtitle}</p>}
           {heroAction && <a href={heroAction.href} class="btn-primary mt-7">{heroAction.label}</a>}
         </div>
